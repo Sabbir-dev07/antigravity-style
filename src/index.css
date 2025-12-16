@@ -1,0 +1,277 @@
+@import "@fontsource/bebas-neue/400.css";
+@import "@fontsource/inter/300.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core palette - Modern streetwear aesthetic */
+    --background: 0 0% 98%;
+    --foreground: 0 0% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    /* Primary - Deep charcoal/black */
+    --primary: 0 0% 10%;
+    --primary-foreground: 0 0% 98%;
+
+    /* Secondary - Warm off-white */
+    --secondary: 30 10% 95%;
+    --secondary-foreground: 0 0% 10%;
+
+    /* Accent - Warm amber/gold */
+    --accent: 30 45% 65%;
+    --accent-foreground: 0 0% 10%;
+
+    /* Muted tones */
+    --muted: 30 5% 90%;
+    --muted-foreground: 0 0% 45%;
+
+    /* Functional colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 30 10% 88%;
+    --input: 30 10% 88%;
+    --ring: 30 45% 65%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --hero-gradient: linear-gradient(135deg, hsl(0 0% 10%) 0%, hsl(30 10% 20%) 100%);
+    --overlay-dark: hsla(0, 0%, 0%, 0.6);
+    --overlay-light: hsla(0, 0%, 100%, 0.1);
+    --text-gradient: linear-gradient(90deg, hsl(30 45% 65%) 0%, hsl(35 50% 75%) 100%);
+    --card-shadow: 0 4px 20px hsla(0, 0%, 0%, 0.08);
+    --card-shadow-hover: 0 8px 30px hsla(0, 0%, 0%, 0.15);
+    --glow-accent: 0 0 40px hsla(30, 45%, 65%, 0.3);
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 0 0% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 30 10% 95%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 30 10% 88%;
+    --sidebar-ring: 30 45% 65%;
+  }
+
+  .dark {
+    --background: 0 0% 6%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 0% 95%;
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 95%;
+
+    --accent: 30 45% 55%;
+    --accent-foreground: 0 0% 10%;
+
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 60%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 30 45% 55%;
+
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 30 45% 55%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 30 45% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Bebas Neue", system-ui, sans-serif;
+    letter-spacing: 0.05em;
+  }
+}
+
+@layer components {
+  .heading-display {
+    @apply text-5xl md:text-7xl lg:text-8xl font-normal tracking-wider;
+    font-family: "Bebas Neue", system-ui, sans-serif;
+  }
+
+  .heading-section {
+    @apply text-3xl md:text-4xl lg:text-5xl font-normal tracking-wide;
+    font-family: "Bebas Neue", system-ui, sans-serif;
+  }
+
+  .heading-card {
+    @apply text-xl md:text-2xl font-normal tracking-wide;
+    font-family: "Bebas Neue", system-ui, sans-serif;
+  }
+
+  .body-large {
+    @apply text-base md:text-lg font-light leading-relaxed;
+  }
+
+  .body-base {
+    @apply text-sm md:text-base font-normal leading-relaxed;
+  }
+
+  .body-small {
+    @apply text-xs md:text-sm font-normal;
+  }
+
+  /* Button variants */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-8 py-4 font-medium tracking-widest uppercase text-sm transition-all duration-300;
+    @apply hover:bg-accent hover:text-accent-foreground hover:shadow-lg;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary text-primary px-8 py-4 font-medium tracking-widest uppercase text-sm transition-all duration-300 bg-transparent;
+    @apply hover:bg-primary hover:text-primary-foreground;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-foreground px-8 py-4 font-medium tracking-widest uppercase text-sm transition-all duration-300;
+    @apply hover:bg-primary hover:text-primary-foreground hover:shadow-lg;
+  }
+
+  /* Card styles */
+  .product-card {
+    @apply bg-card rounded-lg overflow-hidden transition-all duration-500;
+    box-shadow: var(--card-shadow);
+  }
+
+  .product-card:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-4px);
+  }
+
+  /* Hero gradient overlay */
+  .hero-overlay {
+    background: var(--overlay-dark);
+  }
+
+  /* Accent text gradient */
+  .text-accent-gradient {
+    background: var(--text-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  .animate-slide-in {
+    animation: slideIn 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Stagger animation delays */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+}
